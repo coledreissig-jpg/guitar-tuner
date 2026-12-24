@@ -17,7 +17,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="brand">v45</div><div class="controls">
+<div class="top"><div class="brand">v46</div><div class="controls">
 <select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
 </div></div>
 <h1>Guitar Tuner</h1>
@@ -47,7 +47,7 @@ let strings=presets.standard,selected=0,stream=null,ctx=null,analyser=null,raf=0
 const $=id=>document.getElementById(id);
 function renderStrings(){const list=$('strings');list.innerHTML='';let shown=strings.map((s,i)=>({s,i}));shown.forEach(({s,i})=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'');b.textContent=s[0];b.onclick=()=>{selected=i;renderStrings();updateTarget()};list.appendChild(b)})}
 function updateTarget(){$('targetLabel').textContent='Selected string: '+strings[selected][0]}
-let smoothedCents=0;function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.025;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.9} 210 205)`);$('cents').textContent=(Math.round(c)>0?'+':'')+Math.round(c)+' cents';let a=Math.abs(c),color=a<=2?'#39f28b':a<=6?'#f4d34e':'#ff565d';$('status').style.color=color;$('status').textContent=a<=2?'IN TUNE':c<0?'FLAT':'SHARP'}
+let smoothedCents=0;function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.025;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.9} 210 205)`);$('cents').textContent=(Math.round(c)>0?'+':'')+Math.round(c)+' cents';let a=Math.abs(c),color=a<=2?'#39f28b':a<=6?'#f4d34e':'#ff565d';$('status').style.color=color;$('status').textContent=a<=2?'IN TUNE':''}
 function reset(){setCents(0);$('status').textContent=''}
 $('tuning').onchange=e=>{strings=presets[e.target.value];selected=0;renderStrings();updateTarget();reset()};
 
