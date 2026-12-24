@@ -40,7 +40,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 
 <div class="strings" id="strings"></div><div class="actions"><button class="mic" id="mic">Start microphone</button></div>
 <div class="permission" id="message">Microphone is off.</div></section>
-<p class="help">Allow microphone access when prompted. For best results, play a single open string and let it ring. Microphone access requires HTTPS (or localhost).</p>
+
 </main><script>
 const presets={standard:[['E',82.4069],['A',110],['D',146.832],['G',195.998],['B',246.942],['E',329.628]],dropd:[['D',73.416],['A',110],['D',146.832],['G',195.998],['B',246.942],['E',329.628]],dadgad:[['D',73.416],['A',110],['D',146.832],['G',195.998],['A',220],['D',293.665]],openg:[['D',73.416],['G',98],['D',146.832],['G',195.998],['B',246.942],['D',293.665]]};
 let strings=presets.standard,selected=0,stream=null,ctx=null,analyser=null,raf=0,auto=true;
