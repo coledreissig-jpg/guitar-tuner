@@ -17,7 +17,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="brand">TUNER / BUILD 24</div><div class="controls">
+<div class="top"><div class="brand">TUNER / BUILD 25</div><div class="controls">
 <select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
 <button class="toggle" id="handed" type="button">Right-handed</button></div></div>
 <h1>Guitar Tuner</h1><p class="sub">Play one string at a time. Tune until the needle is centered.</p>
@@ -36,7 +36,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 <g id="ticks" stroke="#829188" stroke-width="2"></g><g id="labels" fill="#aab7b0" font-size="13" text-anchor="middle"></g>
 <line id="needle" x1="210" y1="205" x2="210" y2="48" stroke="#f5f8f6" stroke-width="4" stroke-linecap="round"/>
 <circle cx="210" cy="205" r="10" fill="#f5f8f6"/><circle cx="210" cy="205" r="4" fill="#101713"/></svg>
-<div class="scale"><span>-50</span><span>-25</span><span>0</span><span>+25</span><span>+50</span></div>
+
 <div class="status" id="status">READY TO TUNE</div>
 <div class="strings" id="strings"></div><div class="actions"><button class="mic" id="mic">🎙 Start microphone</button><button class="secondary" id="auto">Auto</button></div>
 <div class="permission" id="message">Microphone is off.</div></section>
