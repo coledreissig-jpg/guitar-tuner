@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#14231b 0,#080b0a 55%);color:#f5f8f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
 main{max-width:620px;margin:auto;padding:22px 18px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:13px;letter-spacing:.19em;color:#aab8b0;font-weight:800}.controls{display:flex;gap:8px;align-items:center}
 select,.toggle{background:#121a16;color:#f5f8f6;border:1px solid var(--line);border-radius:5px;padding:10px 12px;font:inherit;font-size:13px}
-h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:14px;margin:0}
+h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-align:center}
 .card{background:linear-gradient(145deg,#131c17,#0e1411);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:22px;box-shadow:0 18px 50px #0005}
 .noteRow{display:flex;justify-content:center;align-items:center;gap:10px;margin:2px 0 0}.note{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.06em}.freq{font-size:14px;color:var(--muted);margin-top:8px}
 .status{text-align:center;font-size:13px;font-weight:800;letter-spacing:.17em;margin-top:12px;color:var(--muted)}
@@ -17,10 +17,10 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="brand">TUNER / BUILD 28</div><div class="controls">
+<div class="top"><div class="brand">TUNER / BUILD 30</div><div class="controls">
 <select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
 </div></div>
-<h1>Guitar Tuner</h1><p class="sub">Play one string at a time. Tune until the needle is centered.</p>
+<h1>Guitar Tuner</h1>
 <section class="card"><div class="noteRow"><div><div class="note" id="note">E</div></div></div>
 <svg class="gauge" viewBox="0 0 420 250" role="img" aria-label="Analog tuning gauge">
 <defs>
