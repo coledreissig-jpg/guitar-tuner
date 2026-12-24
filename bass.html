@@ -8,6 +8,7 @@
 main{max-width:620px;margin:auto;padding:22px 18px 38px}
 a{display:inline-block;background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:9px 12px;text-decoration:none;font-size:13px;font-weight:750}
 h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-align:center}
+.titleRow{position:relative;display:flex;align-items:center;justify-content:center;margin-top:28px}.titleRow h1{margin:0}.version{position:absolute;right:0;font-size:11px;letter-spacing:.12em;color:#aab8b0;font-weight:800}
 .card{background:#000;border:1px solid #fff;border-radius:5px;padding:20px;margin-top:22px}
 .tuningRow{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;font-weight:750}.tuningRow label{white-space:nowrap}.tuningRow select{min-width:0;flex:1;background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:11px;font:inherit;font-size:13px}
 .noteRow{display:flex;justify-content:center;align-items:center;margin:2px 0 0}.noteStack{display:flex;flex-direction:column;align-items:center}.note{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.06em}.freq{font-size:14px;color:var(--muted);margin-top:4px}
@@ -22,7 +23,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:6px}.string{padding:11px 0}}
 </style></head><body><main>
 <a href="instruments.html">← Back to instruments</a>
-<h1>Bass Tuner</h1>
+<div class="titleRow"><h1>Bass Tuner</h1><span class="version">v3</span></div>
 <section class="card">
 <div class="tuningRow"><label for="tuning">Tuning</label><select id="tuning"><option value="standard">Standard (E A D G)</option><option value="half">Half step down (Eb Ab Db Gb)</option><option value="whole">Whole step down (D G C F)</option><option value="dropd">Drop D (D A D G)</option><option value="dropc">Drop C (C G C F)</option><option value="cstandard">C Standard (C F Bb Eb)</option></select></div>
 <div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div>
