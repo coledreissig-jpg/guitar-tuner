@@ -17,7 +17,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="brand">TUNER / BUILD 25</div><div class="controls">
+<div class="top"><div class="brand">TUNER / BUILD 26</div><div class="controls">
 <select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
 <button class="toggle" id="handed" type="button">Right-handed</button></div></div>
 <h1>Guitar Tuner</h1><p class="sub">Play one string at a time. Tune until the needle is centered.</p>
@@ -37,7 +37,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 <line id="needle" x1="210" y1="205" x2="210" y2="48" stroke="#f5f8f6" stroke-width="4" stroke-linecap="round"/>
 <circle cx="210" cy="205" r="10" fill="#f5f8f6"/><circle cx="210" cy="205" r="4" fill="#101713"/></svg>
 
-<div class="status" id="status">READY TO TUNE</div>
+
 <div class="strings" id="strings"></div><div class="actions"><button class="mic" id="mic">🎙 Start microphone</button><button class="secondary" id="auto">Auto</button></div>
 <div class="permission" id="message">Microphone is off.</div></section>
 <p class="help">Allow microphone access when prompted. For best results, play a single open string and let it ring. Microphone access requires HTTPS (or localhost).</p>
@@ -45,10 +45,10 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em}.sub{c
 const presets={standard:[['E',82.4069],['A',110],['D',146.832],['G',195.998],['B',246.942],['E',329.628]],dropd:[['D',73.416],['A',110],['D',146.832],['G',195.998],['B',246.942],['E',329.628]],dadgad:[['D',73.416],['A',110],['D',146.832],['G',195.998],['A',220],['D',293.665]],openg:[['D',73.416],['G',98],['D',146.832],['G',195.998],['B',246.942],['D',293.665]]};
 let strings=presets.standard,selected=0,stream=null,ctx=null,analyser=null,raf=0,auto=true,left=false;
 const $=id=>document.getElementById(id);
-function renderStrings(){const list=$('strings');list.innerHTML='';let shown=strings.map((s,i)=>({s,i}));if(left)shown.reverse();shown.forEach(({s,i})=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'');b.innerHTML=s[0]+'<small>'+(i+1)+'</small>';b.onclick=()=>{selected=i;auto=false;$('auto').textContent='Manual';renderStrings();updateTarget()};list.appendChild(b)})}
+function renderStrings(){const list=$('strings');list.innerHTML='';let shown=strings.map((s,i)=>({s,i}));if(left)shown.reverse();shown.forEach(({s,i})=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'');b.textContent=s[0];b.onclick=()=>{selected=i;auto=false;$('auto').textContent='Manual';renderStrings();updateTarget()};list.appendChild(b)})}
 function updateTarget(){$('note').textContent=strings[selected][0]}
 let smoothedCents=0;function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.12;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.9} 210 205)`);let a=Math.abs(c),color=a<=2?'#39f28b':a<=6?'#f4d34e':'#ff565d';$('status').style.color=color;$('status').textContent=a<=2?'IN TUNE':c<0?'FLAT':'SHARP'}
-function reset(){setCents(0);$('status').textContent='READY TO TUNE'}
+function reset(){setCents(0);$('status').textContent=''}
 $('tuning').onchange=e=>{strings=presets[e.target.value];selected=0;renderStrings();updateTarget();reset()};
 $('handed').onclick=()=>{left=!left;$('handed').textContent=left?'Left-handed':'Right-handed';renderStrings()};
 $('auto').onclick=()=>{auto=!auto;$('auto').textContent=auto?'Auto':'Manual'};
