@@ -43,7 +43,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 const strings=[['E',41.2034],['A',55],['D',73.4162],['G',97.9989]];
 let selected=0,completed=[],stream=null,ctx=null,analyser=null,raf=0,inTuneSince=0,lastInTuneAt=0,pitchHistory=[];
 const $=id=>document.getElementById(id);
-function renderStrings(){const list=$('strings');list.innerHTML='';strings.forEach((s,i)=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'')+(completed[i]?' completed':'');b.innerHTML=s[0]+'<small>'+(i===0?'E1':i===1?'A1':i===2?'D2':'G2')+'</small>';b.onclick=()=>{selected=i;inTuneSince=0;lastInTuneAt=0;renderStrings();updateTarget()};list.appendChild(b)})}
+function renderStrings(){const list=$('strings');list.innerHTML='';strings.forEach((s,i)=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'')+(completed[i]?' completed':'');b.textContent=s[0];b.onclick=()=>{selected=i;inTuneSince=0;lastInTuneAt=0;renderStrings();updateTarget()};list.appendChild(b)})}
 function updateTarget(){$('targetLabel').textContent='Selected string: '+strings[selected][0]}
 let smoothedCents=0;
 function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.012;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.9} 210 205)`);$('cents').textContent=(Math.round(shown)>0?'+':'')+Math.round(shown)+' cents';let a=Math.abs(c);$('status').style.color=a<=15?'#39f28b':a<=30?'#f4d34e':'#ff565d';$('status').textContent=''}
