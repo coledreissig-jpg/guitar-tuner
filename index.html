@@ -40,7 +40,7 @@ let strings=presets.standard,selected=0,stream=null,ctx=null,analyser=null,raf=0
 const $=id=>document.getElementById(id);
 function renderStrings(){const list=$('strings');list.innerHTML='';let shown=strings.map((s,i)=>({s,i}));if(left)shown.reverse();shown.forEach(({s,i})=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'');b.innerHTML=s[0]+'<small>'+(i+1)+'</small>';b.onclick=()=>{selected=i;auto=false;$('auto').textContent='Manual';renderStrings();updateTarget()};list.appendChild(b)})}
 function updateTarget(){$('note').textContent=strings[selected][0];$('frequency').textContent=strings[selected][1].toFixed(1)+' Hz target'}
-function setCents(c){c=Math.max(-50,Math.min(50,c));$('needle').setAttribute('transform',`rotate(${c*.9} 210 205)`);$('cents').textContent=(c>0?'+':'')+Math.round(c)+' cents';let a=Math.abs(c),color=a<=2?'#39f28b':a<=6?'#f4d34e':'#ff565d';$('status').style.color=color;$('status').textContent=a<=2?'IN TUNE':c<0?'FLAT':'SHARP'}
+let smoothedCents=0;function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.12;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.9} 210 205)`);$('cents').textContent=(shown>0?'+':'')+Math.round(shown)+' cents';let a=Math.abs(c),color=a<=2?'#39f28b':a<=6?'#f4d34e':'#ff565d';$('status').style.color=color;$('status').textContent=a<=2?'IN TUNE':c<0?'FLAT':'SHARP'}
 function reset(){setCents(0);$('status').textContent='READY TO TUNE'}
 $('tuning').onchange=e=>{strings=presets[e.target.value];selected=0;renderStrings();updateTarget();reset()};
 $('handed').onclick=()=>{left=!left;$('handed').textContent=left?'Left-handed':'Right-handed';renderStrings()};
