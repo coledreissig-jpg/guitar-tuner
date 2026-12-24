@@ -6,18 +6,18 @@
 :root{color-scheme:dark;--bg:#080b0a;--panel:#111715;--line:#26332e;--muted:#8d9b94;--green:#39f28b;--yellow:#f4d34e;--red:#ff565d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#14231b 0,#080b0a 55%);color:#f5f8f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
 main{max-width:620px;margin:auto;padding:22px 18px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:13px;letter-spacing:.19em;color:#aab8b0;font-weight:800}.controls{display:flex;gap:8px;align-items:center}
-select,.toggle{background:#121a16;color:#f5f8f6;border:1px solid var(--line);border-radius:5px;padding:10px 12px;font:inherit;font-size:13px}
+select,.toggle{background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:10px 12px;font:inherit;font-size:13px}
 h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-align:center}
 .card{background:linear-gradient(145deg,#131c17,#0e1411);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:22px;box-shadow:0 18px 50px #0005}
 .noteRow{display:flex;justify-content:center;align-items:center;gap:10px;margin:2px 0 0}.note{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.06em}.freq{font-size:14px;color:var(--muted);margin-top:8px}
 .status{text-align:center;font-size:13px;font-weight:800;letter-spacing:.17em;margin-top:12px;color:var(--muted)}
 .gauge{width:100%;max-width:460px;margin:10px auto 0;display:block}.scale{display:flex;justify-content:space-between;max-width:390px;margin:-1px auto 0;color:#a7b4ad;font-size:12px;font-variant-numeric:tabular-nums}
-.meterText{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}.strings{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:17px}.string{border:1px solid var(--line);background:#0c120f;color:#aab7b0;border-radius:5px;padding:12px 2px;font-size:17px;font-weight:750}.string small{display:block;font-size:10px;color:#78877f;margin-top:3px}.string.active{border-color:var(--green);color:var(--green);background:#102219}
-.actions{display:flex;gap:10px;margin-top:18px}.mic{flex:1;border:0;border-radius:5px;background:var(--green);color:#06130b;font-size:15px;font-weight:850;padding:15px}.mic.listening{background:#20392b;color:var(--green);outline:1px solid var(--green)}.secondary{border:1px solid var(--line);background:#111915;color:#dce6df;border-radius:14px;padding:0 16px;font-weight:700}
+.meterText{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}.strings{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:17px}.string{border:1px solid #fff;background:#000;color:#fff;border-radius:5px;padding:12px 2px;font-size:17px;font-weight:750}.string small{display:block;font-size:10px;color:#c8c8c8;margin-top:3px}.string.active{border-color:#fff;color:#fff;background:#000}
+.actions{display:flex;gap:10px;margin-top:18px}.mic{flex:1;border:1px solid #fff;border-radius:5px;background:#000;color:#fff;font-size:15px;font-weight:850;padding:15px}.mic.listening{background:#000;color:#fff;outline:1px solid #fff}.secondary{border:1px solid #fff;background:#000;color:#fff;border-radius:5px;padding:0 16px;font-weight:700}
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="brand">TUNER / BUILD 30</div><div class="controls">
+<div class="top"><div class="brand">TUNER / BUILD 31</div><div class="controls">
 <select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
 </div></div>
 <h1>Guitar Tuner</h1>
