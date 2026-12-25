@@ -20,6 +20,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 
 .appVersion{margin:24px auto 0;padding:0 12px 18px;text-align:center;color:#8d9b94;font-size:12px;font-weight:650;letter-spacing:.08em}
+.quietNote{margin:9px auto 0;text-align:center;color:var(--muted,#8d9b94);font-size:12px;line-height:1.5;letter-spacing:.02em}
 </style></head><body><main>
 <div class="top"><div class="topLeft"><a class="instrumentLink" href="instruments.html">Instruments</a></div></div>
 <h1>Ukulele Tuner</h1>
@@ -42,7 +43,8 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 
 
 <div class="strings" id="strings"></div><div class="actions"><button class="mic" id="mic">Start microphone</button></div>
-<div class="permission" id="message">Microphone is off.</div></section>
+<div class="permission" id="message">Microphone is off.</div>
+<div class="quietNote">For best results, tune in a quiet place.</div></section>
 
 </main><script>
 const presets={
