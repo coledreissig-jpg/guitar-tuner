@@ -21,6 +21,8 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 .permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:6px}.string{padding:11px 0}}
+
+.appVersion{margin:24px auto 0;padding:0 12px 18px;text-align:center;color:#8d9b94;font-size:12px;font-weight:650;letter-spacing:.08em}
 </style></head><body><main>
 <a href="instruments.html">Instruments</a>
 <div class="titleRow"><h1>Bass Tuner</h1></div>
@@ -63,4 +65,7 @@ async function startMic(){$('mic').textContent='Starting…';$('mic').classList.
 function stopMic(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close();stream=null;ctx=null;pitchHistory=[];$('mic').textContent='Start microphone';$('mic').classList.remove('listening');$('message').textContent='Microphone is off.';reset();updateTarget()}
 $('tuning').onchange=e=>{strings=tunings[e.target.value].strings;selected=0;completed=[];pitchHistory=[];inTuneSince=0;lastInTuneAt=0;renderStrings();updateTarget();reset();$('message').textContent=stream?'Tuning changed · play the first string.':'Microphone is off.';};
 $('mic').onclick=()=>stream?stopMic():startMic();renderStrings();updateTarget();
-</script></body></html>
+</script>
+<footer class="appVersion" id="appVersion">v73</footer>
+<script>fetch("./version.json?"+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Version unavailable");return r.json()}).then(v=>{document.getElementById("appVersion").textContent=v.version}).catch(()=>{});</script>
+</body></html>
