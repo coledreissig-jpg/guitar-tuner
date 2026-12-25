@@ -64,12 +64,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 .themeToggle:focus-visible{outline:2px solid #39f28b;outline-offset:3px}
 
 
-.tuningProgress{width:100%;max-width:460px;margin:18px auto 0}
-.progressMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em}
-.progressCount{color:inherit;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.progressTrack{height:6px;width:100%;overflow:hidden;border-radius:99px;background:#26332e}
-.progressFill{height:100%;width:0%;border-radius:inherit;background:var(--green);transition:width .35s ease}
-:root[data-theme="light"] .progressTrack{background:#dfe4e1}
+
 
 </style></head><body>
 <button class="themeToggle" id="themeToggle" type="button" aria-label="Switch to light mode">☼ <span>Light mode</span></button>
@@ -96,10 +91,7 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 <section class="card">
 <div class="tuningRow"><label for="tuning">Tuning</label><div class="tuningPicker" id="tuningPicker"><select id="tuning"><option value="standard">Standard</option><option value="half">Half step down</option><option value="whole">Whole step down</option><option value="dropd">Drop D</option><option value="dropc">Drop C</option><option value="cstandard">C Standard</option></select><button class="tuningButton" id="tuningButton" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="tuningButtonText"></span><span class="tuningArrow" aria-hidden="true"></span></button><div class="tuningMenu" id="tuningMenu" role="listbox" aria-label="Choose tuning"></div></div></div>
 <div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div>
-<div class="tuningProgress" aria-label="Tuning progress">
- <div class="progressMeta"><span>TUNING PROGRESS</span><span class="progressCount" id="progressCount">0 / 6</span></div>
- <div class="progressTrack" id="progressTrack" role="progressbar" aria-label="Strings tuned" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progressFill" id="progressFill"></div></div>
-</div>
+
 <div class="status" id="status"></div>
 <div class="horizontalMeter" id="meter" role="meter" aria-label="Pitch meter" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0">
 <div class="meterTrack"><span class="meterZone outer"></span><span class="meterZone transition"></span><span class="meterZone center"></span><span class="meterZone transition"></span><span class="meterZone outer"></span><span class="meterMarker" id="meterMarker"></span></div>
@@ -124,8 +116,7 @@ const $=id=>document.getElementById(id);
 function setupTuningDropdown(){const picker=$('tuningPicker'),select=$('tuning'),button=$('tuningButton'),label=$('tuningButtonText'),menu=$('tuningMenu');function refresh(){label.textContent=select.options[select.selectedIndex].text;menu.querySelectorAll('.tuningOption').forEach((b,i)=>b.setAttribute('aria-selected',String(i===select.selectedIndex)))}Array.from(select.options).forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.className='tuningOption';b.textContent=option.text;b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===select.selectedIndex));b.onclick=()=>{select.selectedIndex=i;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();picker.classList.remove('open');button.setAttribute('aria-expanded','false');button.focus()};menu.appendChild(b)});button.onclick=()=>{const open=picker.classList.toggle('open');button.setAttribute('aria-expanded',String(open))};document.addEventListener('click',e=>{if(!picker.contains(e.target)){picker.classList.remove('open');button.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.classList.remove('open');button.setAttribute('aria-expanded','false');button.focus()}});select.addEventListener('change',refresh);refresh()}
 setupTuningDropdown();
 function renderStrings(){const list=$('strings');list.innerHTML='';strings.forEach((s,i)=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'')+(completed[i]?' completed':'');b.textContent=s[0];b.onclick=()=>{if(i>selected){for(let j=selected;j<i;j++){if(!completed[j]&&!skippedStrings.includes(j))skippedStrings.push(j)}}selected=i;skippedStrings=skippedStrings.filter(j=>!completed[j]);inTuneSince=0;lastInTuneAt=0;inTuneConfirmed=false;pitchHistory=[];renderStrings();updateTarget()};list.appendChild(b)});updateProgress()}
-function updateTarget(){$('targetLabel').textContent='Selected string: '+strings[selected][0];updateProgress()}
-function updateProgress(){const total=strings.length,done=completed.filter(Boolean).length;const count=$('progressCount'),track=$('progressTrack'),fill=$('progressFill');if(!count||!track||!fill)return;count.textContent=done+' / '+total;track.setAttribute('aria-valuemax',total);track.setAttribute('aria-valuenow',done);fill.style.width=(total?done/total*100:0)+'%'}
+function updateTarget(){$('targetLabel').textContent='Selected string: '+strings[selected][0]}
 let smoothedCents=0,lastTunedAt=0,latchedStatus='',inTuneConfirmed=false;
 function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.28;let shown=smoothedCents;const normalized=shown/50;const meterPosition=50+Math.sign(normalized)*Math.pow(Math.abs(normalized),2.2)*50;$('meterMarker').style.left=meterPosition+'%';$('meter').setAttribute('aria-valuenow',Math.round(shown));$('cents').textContent=(Math.round(shown)>0?'+':'')+Math.round(shown)+' cents';if(!completed[selected]&&Math.abs(c)>20)inTuneConfirmed=false;if(Math.abs(shown)<=12)latchedStatus='HOLD STEADY…';else if(shown>=18)latchedStatus='TOO HIGH';else if(shown<=-18)latchedStatus='TOO LOW';else if(!latchedStatus||latchedStatus==='HOLD STEADY…')latchedStatus=shown>0?'TOO HIGH':'TOO LOW';$('status').textContent=inTuneConfirmed?'IN TUNE':latchedStatus;$('status').style.color=(inTuneConfirmed||Math.abs(shown)<=12)?'#39f28b':(Math.abs(shown)<=30?'#f4d34e':'#ff565d');$('status').classList.toggle('inTune',inTuneConfirmed)}
 function reset(){latchedStatus='';inTuneConfirmed=false;inTuneSince=0;lastInTuneAt=0;smoothedCents=0;setCents(0);$('status').textContent=''}
