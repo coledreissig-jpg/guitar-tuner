@@ -5,8 +5,7 @@
 <style>
 :root{color-scheme:dark;--bg:#080b0a;--panel:#111715;--line:#26332e;--muted:#8d9b94;--green:#39f28b;--yellow:#f4d34e;--red:#ff565d}
 *{box-sizing:border-box}body{margin:0;background:#000;color:#f5f8f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-main{max-width:620px;margin:auto;padding:22px 18px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.topLeft{display:flex;align-items:center;gap:10px}.instrumentLink{display:inline-block;background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:9px 12px;text-decoration:none;font-size:13px;font-weight:750}.controls{display:flex;gap:8px;align-items:center}
-select,.toggle{background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:10px 12px;font:inherit;font-size:13px}
+main{max-width:620px;margin:auto;padding:22px 18px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.topLeft{display:flex;align-items:center;gap:10px}.instrumentLink{display:inline-block;background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:9px 12px;text-decoration:none;font-size:13px;font-weight:750}.tuningRow{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;font-weight:750}.tuningRow label{white-space:nowrap}.tuningRow select{min-width:0;flex:1;background:#000;color:#fff;border:1px solid #fff;border-radius:5px;padding:11px;font:inherit;font-size:13px}
 h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-align:center}
 .card{background:#000;border:1px solid #fff;border-radius:5px;padding:20px;margin-top:22px;box-shadow:none}
 .noteRow{display:flex;justify-content:center;align-items:center;margin:2px 0 0}.noteStack{display:flex;flex-direction:column;align-items:center}.note{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.06em}.freq{font-size:14px;color:var(--muted);margin-top:4px}
@@ -17,11 +16,9 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:390px){main{padding:17px 12px}.card{padding:16px}.strings{gap:5px}.string{padding:10px 0}.top select{max-width:130px}}
 </style></head><body><main>
-<div class="top"><div class="topLeft"><a class="instrumentLink" href="instruments.html">Instruments</a></div><div class="controls">
-<select id="tuning" aria-label="Tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select>
-</div></div>
+<div class="top"><div class="topLeft"><a class="instrumentLink" href="instruments.html">Instruments</a></div></div>
 <h1>Guitar Tuner</h1>
-<section class="card"><div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div><div class="status" id="status"></div>
+<section class="card"><div class="tuningRow"><label for="tuning">Tuning</label><select id="tuning"><option value="standard">Standard</option><option value="dropd">Drop D</option><option value="dadgad">DADGAD</option><option value="openg">Open G</option></select></div><div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div><div class="status" id="status"></div>
 <svg class="gauge" viewBox="0 0 420 250" role="img" aria-label="Analog tuning gauge">
 <defs>
 <linearGradient id="gaugeGradient" x1="45" y1="205" x2="375" y2="205" gradientUnits="userSpaceOnUse">
