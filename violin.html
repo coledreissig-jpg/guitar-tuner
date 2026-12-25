@@ -30,7 +30,53 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 
 .appVersion{margin:24px auto 0;padding:0 12px 18px;text-align:center;color:#8d9b94;font-size:12px;font-weight:650;letter-spacing:.08em}
 .quietNote{margin:9px auto 0;text-align:center;color:var(--muted,#8d9b94);font-size:12px;line-height:1.5;letter-spacing:.02em}
-</style></head><body><main>
+
+/* Light/dark appearance */
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f6f5;--panel:#fff;--line:#d6d9d7;--muted:#626b66}
+:root[data-theme="light"] body{background:#f5f6f5!important;color:#151816!important}
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .instrument,
+:root[data-theme="light"] .instrumentLink,
+:root[data-theme="light"] .tuningButton,
+:root[data-theme="light"] .tuningMenu,
+:root[data-theme="light"] .tuningOption,
+:root[data-theme="light"] a:not(.tuningOption){background:#fff!important;color:#151816!important;border-color:#252a27!important}
+:root[data-theme="light"] .tuningOption{border-bottom-color:#e1e4e2!important}
+:root[data-theme="light"] .tuningArrow{border-color:#151816}
+:root[data-theme="light"] .tuningOption:focus-visible,
+:root[data-theme="light"] .tuningOption:active{background:#edf0ee!important;color:#16864c!important}
+:root[data-theme="light"] .instrument:active{border-color:#16864c;color:#16864c}
+:root[data-theme="light"] .appVersion,
+:root[data-theme="light"] .freq,
+:root[data-theme="light"] .muted{color:#626b66}
+:root[data-theme="light"] .meterTrack,
+:root[data-theme="light"] .meter-line,
+:root[data-theme="light"] .tick{background-color:#c5cbc7}
+:root[data-theme="light"] svg text{fill:#151816}
+.themeToggle{position:fixed;z-index:100;top:12px;right:12px;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #f5f8f6;border-radius:5px;background:#000;color:#f5f8f6;font:600 12px 'Space Grotesk',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+:root[data-theme="light"] .themeToggle{background:#fff;color:#151816;border-color:#252a27}
+.themeToggle:focus-visible{outline:2px solid #39f28b;outline-offset:3px}
+
+</style></head><body>
+<button class="themeToggle" id="themeToggle" type="button" aria-label="Switch to light mode">☼ <span>Light mode</span></button>
+<script>
+(function(){
+ const root=document.documentElement,button=document.getElementById('themeToggle');
+ let theme='dark';
+ try{theme=localStorage.getItem('tuner-theme')||'dark'}catch(e){}
+ function apply(next){
+  theme=next;root.dataset.theme=theme;
+  const light=theme==='light';
+  button.innerHTML=light?'☾ <span>Dark mode</span>':'☼ <span>Light mode</span>';
+  button.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',light?'#f5f6f5':'#000000');
+  try{localStorage.setItem('tuner-theme',theme)}catch(e){}
+ }
+ button.addEventListener('click',()=>apply(theme==='dark'?'light':'dark'));
+ apply(theme);
+})();
+</script><main>
 <div class="top"><div class="topLeft"><a class="instrumentLink" href="instruments.html">Instruments</a></div></div>
 <h1>Violin Tuner</h1>
 <section class="card"><div class="tuningRow"><label for="tuning">Tuning</label><div class="tuningPicker" id="tuningPicker"><select id="tuning"><option value="standard">Standard</option><option value="crossA">Cross A (AEAE)</option><option value="crossG">Cross G (GDGD)</option><option value="crossD">Cross D (ADAD)</option><option value="aeacSharp">A-E-A-C♯</option></select><button class="tuningButton" id="tuningButton" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="tuningButtonText"></span><span class="tuningArrow" aria-hidden="true"></span></button><div class="tuningMenu" id="tuningMenu" role="listbox" aria-label="Choose tuning"></div></div></div><div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div><div class="status" id="status"></div>
