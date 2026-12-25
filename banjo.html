@@ -13,7 +13,16 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 .card{background:#000;border:1px solid #fff;border-radius:5px;padding:20px;margin-top:22px;box-shadow:none}
 .noteRow{display:flex;justify-content:center;align-items:center;margin:2px 0 0}.noteStack{display:flex;flex-direction:column;align-items:center}.note{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.06em}.freq{font-size:14px;color:var(--muted);margin-top:4px}
 .status{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:800;letter-spacing:.12em;margin:12px auto 0;height:32px;min-height:32px;padding:0 12px;width:max-content;max-width:100%;border:1px solid transparent;border-radius:5px;color:var(--muted);transition:color .3s,background .3s,border-color .3s}.status.inTune{color:#39f28b!important;background:rgba(57,242,139,.10);border-color:#39f28b;}
-.gauge{width:100%;max-width:460px;margin:10px auto 0;display:block}.scale{display:flex;justify-content:space-between;max-width:390px;margin:-1px auto 0;color:#a7b4ad;font-size:12px;font-variant-numeric:tabular-nums}
+.horizontalMeter{width:100%;max-width:460px;margin:24px auto 0;padding:0 2px}
+.meterTrack{height:8px;display:flex;position:relative;border-radius:2px;overflow:visible;background:#252525}
+.meterZone{height:8px;display:block}
+.meterZone.outer{width:18%;background:#ff565d}
+.meterZone.transition{width:18%;background:#f4d34e}
+.meterZone.center{width:28%;background:#39f28b}
+.meterMarker{position:absolute;left:50%;top:-8px;width:3px;height:24px;background:#f5f8f6;border-radius:2px;transform:translateX(-50%);transition:left .12s ease-out;box-shadow:0 0 7px #ffffff55}
+.meterScale{display:flex;justify-content:space-between;margin-top:12px;color:#89958e;font-size:11px;font-variant-numeric:tabular-nums}
+.meterScale span:nth-child(2){color:#39f28b}
+.scale{display:flex;justify-content:space-between;max-width:390px;margin:-1px auto 0;color:#a7b4ad;font-size:12px;font-variant-numeric:tabular-nums}
 .meterText{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}.strings{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:17px}.string{border:1px solid #fff;background:#000;color:#fff;border-radius:5px;padding:12px 2px;font-size:17px;font-weight:750}.string small{display:block;font-size:10px;color:#c8c8c8;margin-top:3px}.string.active{border-color:#fff;color:#fff;background:#000;transform:scale(1.08)}.string.completed{border-color:var(--green);color:var(--green)}
 .actions{display:flex;gap:10px;margin-top:18px}.mic{flex:1;border:1.5px solid #39f28b;border-radius:5px;background:#000;color:#39f28b;font-size:15px;font-weight:850;padding:15px}.mic.listening{background:#000;color:#ff4545;border:1.5px solid #ff4545;outline:none;box-shadow:none}.mic.starting{background:#000;color:#ffd43b;border:1.5px solid #ffd43b;outline:none;box-shadow:none}.secondary{border:1px solid #fff;background:#000;color:#fff;border-radius:5px;padding:0 16px;font-weight:700}
 .help{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 2px 0}.permission{min-height:20px;color:#c3d0c8;font-size:13px;margin-top:12px;text-align:center}
@@ -25,21 +34,10 @@ h1{font-size:clamp(27px,7vw,38px);margin:28px 0 4px;letter-spacing:-.04em;text-a
 <div class="top"><div class="topLeft"><a class="instrumentLink" href="instruments.html">Instruments</a></div></div>
 <h1>Banjo Tuner</h1>
 <section class="card"><div class="tuningRow"><label for="tuning">Tuning</label><div class="tuningPicker" id="tuningPicker"><select id="tuning"><option value="standard">Standard (Open G)</option><option value="doubleC">Double C</option><option value="sawmill">Sawmill (Modal)</option><option value="openD">Open D</option><option value="openG">Open G</option><option value="c">C Tuning</option><option value="d">D Tuning</option></select><button class="tuningButton" id="tuningButton" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="tuningButtonText"></span><span class="tuningArrow" aria-hidden="true"></span></button><div class="tuningMenu" id="tuningMenu" role="listbox" aria-label="Choose tuning"></div></div></div><div class="noteRow"><div class="noteStack"><div class="note" id="note">E</div><div class="freq" id="cents">0 cents</div><div class="freq" id="targetLabel">Selected string: E</div></div></div><div class="status" id="status"></div>
-<svg class="gauge" viewBox="0 0 420 250" role="img" aria-label="Analog tuning gauge">
-<defs>
-<linearGradient id="gaugeGradient" x1="45" y1="205" x2="375" y2="205" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#ff565d"/>
-<stop offset="35%" stop-color="#f4d34e"/>
-<stop offset="50%" stop-color="#39f28b"/>
-<stop offset="65%" stop-color="#f4d34e"/>
-<stop offset="100%" stop-color="#ff565d"/>
-</linearGradient>
-</defs>
-<path d="M45 205 A165 165 0 0 1 375 205" fill="none" stroke="url(#gaugeGradient)" stroke-width="18" stroke-linecap="butt"/>
-<g id="ticks" stroke="#829188" stroke-width="2"></g><g id="labels" fill="#aab7b0" font-size="13" text-anchor="middle"></g>
-<line x1="210" y1="31" x2="210" y2="49" stroke="#000000" stroke-width="2" stroke-linecap="butt"/>
-<line id="needle" x1="210" y1="205" x2="210" y2="48" stroke="#f5f8f6" stroke-width="4" stroke-linecap="round"/>
-<circle cx="210" cy="205" r="10" fill="#f5f8f6"/><circle cx="210" cy="205" r="4" fill="#101713"/></svg>
+<div class="horizontalMeter" id="meter" role="meter" aria-label="Pitch meter" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0">
+<div class="meterTrack"><span class="meterZone outer"></span><span class="meterZone transition"></span><span class="meterZone center"></span><span class="meterZone transition"></span><span class="meterZone outer"></span><span class="meterMarker" id="meterMarker"></span></div>
+<div class="meterScale"><span>−50</span><span>0</span><span>+50 cents</span></div>
+</div>
 
 
 <div class="strings" id="strings"></div><div class="actions"><button class="mic" id="mic">Start microphone</button></div>
@@ -55,7 +53,7 @@ setupTuningDropdown();
 function renderStrings(){const list=$('strings');list.innerHTML='';let shown=strings.map((s,i)=>({s,i}));shown.forEach(({s,i})=>{const b=document.createElement('button');b.className='string'+(i===selected?' active':'')+(completed[i]?' completed':'');b.textContent=s[0];b.onclick=()=>{selected=i;inTuneSince=0;lastInTuneAt=0;inTuneConfirmed=false;renderStrings();updateTarget()};list.appendChild(b)})}
 function updateTarget(){$('targetLabel').textContent='Selected string: '+strings[selected][0]}
 let smoothedCents=0,lastTunedAt=0,latchedStatus='',inTuneConfirmed=false;
-function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.10;let shown=smoothedCents;$('needle').setAttribute('transform',`rotate(${shown*.45} 210 205)`);$('cents').textContent=(Math.round(shown)>0?'+':'')+Math.round(shown)+' cents';if(Math.abs(c)>20)inTuneConfirmed=false;if(shown>=18)latchedStatus='TOO HIGH';else if(shown<=-18)latchedStatus='TOO LOW';else if(!latchedStatus)latchedStatus=c>0?'TOO HIGH':'TOO LOW';$('status').textContent=inTuneConfirmed?'IN TUNE':latchedStatus;$('status').style.color=inTuneConfirmed?'#39f28b':(Math.abs(shown)<=30?'#f4d34e':'#ff565d');$('status').classList.toggle('inTune',inTuneConfirmed)}
+function setCents(c){c=Math.max(-50,Math.min(50,c));smoothedCents+=(c-smoothedCents)*.10;let shown=smoothedCents;$('meterMarker').style.left=(shown+50)+'%';$('meter').setAttribute('aria-valuenow',Math.round(shown));$('cents').textContent=(Math.round(shown)>0?'+':'')+Math.round(shown)+' cents';if(Math.abs(c)>20)inTuneConfirmed=false;if(shown>=18)latchedStatus='TOO HIGH';else if(shown<=-18)latchedStatus='TOO LOW';else if(!latchedStatus)latchedStatus=c>0?'TOO HIGH':'TOO LOW';$('status').textContent=inTuneConfirmed?'IN TUNE':latchedStatus;$('status').style.color=inTuneConfirmed?'#39f28b':(Math.abs(shown)<=30?'#f4d34e':'#ff565d');$('status').classList.toggle('inTune',inTuneConfirmed)}
 function reset(){latchedStatus='';inTuneConfirmed=false;inTuneSince=0;lastInTuneAt=0;setCents(50);$('status').textContent=''}
 $('tuning').onchange=e=>{strings=presets[e.target.value];selected=0;completed=[];inTuneSince=0;lastInTuneAt=0;renderStrings();updateTarget();reset()};
 
